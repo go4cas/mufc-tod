@@ -1,0 +1,245 @@
+{
+ "note": "Managers in order. A spell groups the tenures shown as one row on the page. 'from' is the first day a deal counts for that tenure; 'to' is null for the current manager. Trophies count every competitive honour, Community Shields included.",
+ "tenures": [
+  {
+   "name": "Sir Alex Ferguson",
+   "status": "Permanent",
+   "from": "1986-11-06",
+   "to": "2013-05-19"
+  },
+  {
+   "name": "David Moyes",
+   "status": "Permanent",
+   "from": "2013-07-01",
+   "to": "2014-04-22"
+  },
+  {
+   "name": "Ryan Giggs",
+   "status": "Interim",
+   "from": "2014-04-22",
+   "to": "2014-05-19"
+  },
+  {
+   "name": "Louis van Gaal",
+   "status": "Permanent",
+   "from": "2014-05-19",
+   "to": "2016-05-23"
+  },
+  {
+   "name": "José Mourinho",
+   "status": "Permanent",
+   "from": "2016-05-27",
+   "to": "2018-12-18"
+  },
+  {
+   "name": "Ole Gunnar Solskjær",
+   "status": "Interim",
+   "from": "2018-12-19",
+   "to": "2019-03-28"
+  },
+  {
+   "name": "Ole Gunnar Solskjær",
+   "status": "Permanent",
+   "from": "2019-03-28",
+   "to": "2021-11-21"
+  },
+  {
+   "name": "Michael Carrick",
+   "status": "Interim",
+   "from": "2021-11-21",
+   "to": "2021-12-02"
+  },
+  {
+   "name": "Ralf Rangnick",
+   "status": "Interim",
+   "from": "2021-12-03",
+   "to": "2022-05-22"
+  },
+  {
+   "name": "Erik ten Hag",
+   "status": "Permanent",
+   "from": "2022-05-23",
+   "to": "2024-10-28"
+  },
+  {
+   "name": "Ruud van Nistelrooy",
+   "status": "Interim",
+   "from": "2024-10-28",
+   "to": "2024-11-11"
+  },
+  {
+   "name": "Ruben Amorim",
+   "status": "Permanent",
+   "from": "2024-11-11",
+   "to": "2026-01-05"
+  },
+  {
+   "name": "Darren Fletcher",
+   "status": "Interim",
+   "from": "2026-01-05",
+   "to": "2026-01-13"
+  },
+  {
+   "name": "Michael Carrick",
+   "status": "Interim",
+   "from": "2026-01-13",
+   "to": "2026-05-22"
+  },
+  {
+   "name": "Michael Carrick",
+   "status": "Permanent",
+   "from": "2026-05-22",
+   "to": "2026-11-12"
+  },
+  {
+   "name": "Mauricio Pochettino",
+   "status": "Permanent",
+   "from": "2026-11-18",
+   "to": null
+  }
+ ],
+ "spells": [
+  {
+   "name": "Sir Alex Ferguson",
+   "short": "Ferguson",
+   "tenures": [
+    0
+   ],
+   "note": "",
+   "trophies": 38,
+   "trophyList": "13 league titles, 5 FA Cups, 4 League Cups, 2 Champions Leagues and 14 others, 10 of them Community Shields"
+  },
+  {
+   "name": "David Moyes",
+   "short": "Moyes",
+   "tenures": [
+    1
+   ],
+   "note": "",
+   "trophies": 1,
+   "trophyList": "Community Shield 2013"
+  },
+  {
+   "name": "Ryan Giggs",
+   "short": "Giggs",
+   "tenures": [
+    2
+   ],
+   "note": "",
+   "trophies": 0,
+   "trophyList": ""
+  },
+  {
+   "name": "Louis van Gaal",
+   "short": "Van Gaal",
+   "tenures": [
+    3
+   ],
+   "note": "",
+   "trophies": 1,
+   "trophyList": "FA Cup 2016"
+  },
+  {
+   "name": "José Mourinho",
+   "short": "Mourinho",
+   "tenures": [
+    4
+   ],
+   "note": "",
+   "trophies": 3,
+   "trophyList": "Community Shield 2016, League Cup 2017 and Europa League 2017"
+  },
+  {
+   "name": "Ole Gunnar Solskjær",
+   "short": "Solskjær",
+   "tenures": [
+    5,
+    6
+   ],
+   "note": "Caretaker until March 2019",
+   "trophies": 0,
+   "trophyList": ""
+  },
+  {
+   "name": "Michael Carrick",
+   "short": "Carrick",
+   "tenures": [
+    7
+   ],
+   "note": "",
+   "trophies": 0,
+   "trophyList": ""
+  },
+  {
+   "name": "Ralf Rangnick",
+   "short": "Rangnick",
+   "tenures": [
+    8
+   ],
+   "note": "Interim",
+   "trophies": 0,
+   "trophyList": ""
+  },
+  {
+   "name": "Erik ten Hag",
+   "short": "Ten Hag",
+   "tenures": [
+    9
+   ],
+   "note": "",
+   "trophies": 2,
+   "trophyList": "League Cup 2023 and FA Cup 2024"
+  },
+  {
+   "name": "Ruud van Nistelrooy",
+   "short": "Van Nistelrooy",
+   "tenures": [
+    10
+   ],
+   "note": "",
+   "trophies": 0,
+   "trophyList": ""
+  },
+  {
+   "name": "Ruben Amorim",
+   "short": "Amorim",
+   "tenures": [
+    11
+   ],
+   "note": "",
+   "trophies": 0,
+   "trophyList": ""
+  },
+  {
+   "name": "Darren Fletcher",
+   "short": "Fletcher",
+   "tenures": [
+    12
+   ],
+   "note": "",
+   "trophies": 0,
+   "trophyList": ""
+  },
+  {
+   "name": "Michael Carrick",
+   "short": "Carrick",
+   "tenures": [
+    13,
+    14
+   ],
+   "note": "Interim until May 2026",
+   "trophies": 0,
+   "trophyList": ""
+  },
+  {
+   "name": "Mauricio Pochettino",
+   "short": "Pochettino",
+   "tenures": [
+    15
+   ],
+   "note": "No transfer window yet",
+   "trophies": 0,
+   "trophyList": ""
+  }
+ ]
+}
