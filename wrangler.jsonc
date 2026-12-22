@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mufc-tod",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    { "pattern": "tod.go4cas.com", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
