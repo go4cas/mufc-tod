@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "mufc-tod",
+  "name": "theatreofdeals",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "."
@@ -8,7 +8,7 @@
   "workers_dev": false,
   "preview_urls": true,
   "routes": [
-    { "pattern": "tod.go4cas.com", "custom_domain": true }
+    { "pattern": "theatreofdeals.com", "custom_domain": true }
   ],
   "observability": {
     "enabled": true
