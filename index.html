@@ -85,6 +85,20 @@ button,input,select{font:inherit;color:inherit}
 .tally dd{margin:4px 0 0;font:800 clamp(30px,4.2vw,52px)/1 var(--disp);font-stretch:66%}
 .tally-for{font-size:14px;color:var(--ink2);padding-top:26px}
 .tally-for b{color:var(--ink);font-weight:600}
+.cabinet{display:grid;grid-template-columns:calc(100%/6) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--rule)}
+.cab-total{padding:18px 14px 18px 0}
+.cab-k{display:block;font-size:13px;color:var(--ink2);font-weight:500}
+.cab-total b{display:block;margin-top:4px;font:800 clamp(30px,4.2vw,52px)/1 var(--disp);font-stretch:66%}
+.cab-list{list-style:none;margin:0;padding:16px 0 16px 14px;border-left:1px solid var(--rule);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 12px}
+.cab-list li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-items:start;align-content:start;transition:opacity .3s}
+.cab-list svg{width:34px;height:40px;grid-row:1/3;transform-origin:50% 100%}
+.cab-n{font:800 26px/1 var(--disp);font-stretch:70%;font-variant-numeric:tabular-nums}
+.cab-l{font-size:11.5px;line-height:1.2;color:var(--ink2);margin-top:3px}
+.cab-list li.none{opacity:.28}
+.cab-list li.pop svg{animation:cab-pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cab-pop{0%{transform:scale(.78)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (max-width:820px){.cabinet{grid-template-columns:1fr}.cab-total{display:flex;align-items:baseline;gap:10px;padding:14px 0 0}.cab-total b{margin:0;font-size:clamp(22px,6.4vw,44px)}.cab-list{border-left:0;padding:12px 0 16px;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px}.cab-list li{column-gap:7px}.cab-list svg{width:24px;height:28px}.cab-n{font-size:21px}.cab-l{font-size:11px}}
+@media (max-width:520px){.cab-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fnote{font-size:13.5px;color:var(--ink2);max-width:78ch;margin-top:14px;padding-left:12px;border-left:3px solid var(--red)}
 .fnote b{color:var(--ink);font-weight:600}
 .fnote a{color:var(--ink)}
@@ -99,6 +113,10 @@ button,input,select{font:inherit;color:inherit}
   <div><dt>Departures</dt><dd id="t-out">279</dd></div>
   <div><dt>Loans out</dt><dd id="t-loan">350</dd></div>
 </dl>
+<div class="cabinet" id="cabinet">
+  <div class="cab-total"><span class="cab-k">Trophies</span><b id="tr-total">45</b></div>
+  <ul class="cab-list" id="tr-list" aria-label="Trophies by competition"></ul>
+</div>
 <p class="fnote">Not every fee here is verified. Clubs rarely publish them, so these are reported figures: of <b id="fn-all">272</b> deals with a fee, <b id="fn-ok">178</b> match a published source, <b id="fn-mu">45</b> agree across two compilations but have not been checked against a report, <b id="fn-dis">43</b> are disputed between sources and <b id="fn-one">6</b> rest on a single report. <a href="#notes">How to read the checks</a></p>
 
 <style>
@@ -410,6 +428,32 @@ function renderTally(){const o=sums(deals.filter(active)),int=v=>String(Math.rou
   tween($("t-in"),o.ins,int);tween($("t-out"),o.outs,int);tween($("t-loan"),o.loanOut,int);
   $("scope").textContent=S.spell<0?"all managers":D.spells[S.spell].name}
 
+/* ---------- trophy cabinet ---------- */
+// original marks, one per kind of honour, in the order of the honours array in the data. viewBox 0 0 48 56
+const BASE='<path d="M21 34h6v8h-6z"/><path d="M16 42h16l2.5 8h-21z"/><path d="M11 50h26v4H11z"/>';
+const STAR=(cx,cy,r)=>{let d="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.42:r;d+=(i?"L":"M")+(cx+q*Math.cos(a)).toFixed(2)+" "+(cy+q*Math.sin(a)).toFixed(2)}return d+"Z"};
+const ICONS={
+ league:'<path d="M9 8l5.5 7L19 6l5 9 5-9 4.5 9L39 8l-2 17q-2 10-13 10T11 25z"/>'+BASE,
+ faCup:'<circle cx="24" cy="5" r="2.6"/><path d="M14.5 13.5Q24 3 33.5 13.5z"/><path d="M13 15h22v5q0 11-9 14.5h-4Q13 31 13 20z"/><path d="M13.5 18C3 17 4 30 15.5 29.500M34.500 18C45 17 44 30 32.500 29.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'+BASE,
+ leagueCup:'<path d="M11 6h26L28 31v4h-8v-4z"/>'+BASE,
+ champions:'<path fill-rule="evenodd" d="M9 9h30v8a15 15 0 0 1-30 0z'+STAR(24,18,6.2)+'"/>'+BASE,
+ europa:'<path fill-rule="evenodd" d="M13 4h22l-5.500 31h-11z'+STAR(24,14,5)+'"/>'+BASE,
+ world:'<circle cx="24" cy="18" r="14"/><path d="M10 18h28M24 4c-9 7-9 21 0 28M24 4c9 7 9 21 0 28" fill="none" stroke="var(--paper)" stroke-width="1.6"/>'+BASE.replace('M21 34h6v8h-6z','M21 31h6v11h-6z'),
+ shield:'<path fill-rule="evenodd" d="M7 5h34v20q0 17-17 29Q7 42 7 25zM7 17.500v5h34v-5z"/>'
+};
+const HON=[["league","League titles"],["faCup","FA Cup"],["leagueCup","League Cup"],["champions","Champions League"],["europa","Europa League"],["world","Other European and world","Cup Winners’ Cup, UEFA Super Cup, Intercontinental Cup and Club World Cup"],["shield","Community Shield"]];
+const CAB=[];
+function buildCabinet(){const ul=$("tr-list");ul.textContent="";CAB.length=0;
+  for(const [key,label,tip] of HON){const li=document.createElement("li");if(tip)li.title=tip;
+    const ic=document.createElementNS(NS,"svg");ic.setAttribute("viewBox","0 0 48 56");ic.setAttribute("fill","currentColor");ic.setAttribute("aria-hidden","true");ic.innerHTML=ICONS[key];
+    const n=document.createElement("span");n.className="cab-n";n.dataset.v=0;n.textContent="0";const l=document.createElement("span");l.className="cab-l";l.textContent=label;
+    li.append(ic,n,l);ul.appendChild(li);CAB.push({li,n,was:-1})}}
+function renderCabinet(){const sel=S.spell<0?D.spells:[D.spells[S.spell]],int=v=>String(Math.round(v));
+  const c=HON.map((_,j)=>sel.reduce((t,sp)=>t+((sp.honours||[])[j]||0),0));
+  tween($("tr-total"),c.reduce((a,b)=>a+b,0),int);
+  CAB.forEach((x,j)=>{tween(x.n,c[j],int);x.li.classList.toggle("none",!c[j]);
+    if(x.was>=0&&c[j]!==x.was&&c[j]>0){x.li.classList.remove("pop");void x.li.offsetWidth;x.li.classList.add("pop")}x.was=c[j]})}
+
 /* ---------- chips ---------- */
 const chips=$("chips");
 D.spells.forEach((s,i)=>{if(s.minor)return;const b=document.createElement("button");b.className="chip";b.dataset.spell=i;b.setAttribute("aria-pressed","false");b.textContent=s.short;chips.appendChild(b)});
@@ -598,14 +642,14 @@ addEventListener("claude:export",e=>{try{e.detail.setRows("#ledger",filtered().m
 
 /* ---------- wiring ---------- */
 function update(){chips.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.spell===S.spell)));
-  renderTally();if(G&&G.spell!==S.spell){sky.classList.remove("ready");buildSky()}else paintSky();renderManagers();renderLedger();const d=S.pin>=0?deals[S.pin]:defaultDeal();if(d)showCard(d);else showEmpty();save()}
+  renderTally();renderCabinet();if(G&&G.spell!==S.spell){sky.classList.remove("ready");buildSky()}else paintSky();renderManagers();renderLedger();const d=S.pin>=0?deals[S.pin]:defaultDeal();if(d)showCard(d);else showEmpty();save()}
 function start(saved){if(saved&&typeof saved==="object")for(const k in S)if(k in saved)S[k]=saved[k];
   $("q").value=S.q;$("fmove").value=S.move;$("fver").value=S.ver;
   $("asof").textContent="Data to "+(+D.asOf.slice(8))+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][+D.asOf.slice(5,7)-1]+" "+D.asOf.slice(0,4);$("hd-moves").textContent=deals.length;$("hd-windows").textContent=new Set(deals.map(d=>d.win)).size;
   const fd=deals.filter(d=>d.fee>0&&(d.move===0||d.move===3)),nv=v=>fd.filter(d=>d.ver===v).length;$("fn-all").textContent=fd.length;$("fn-ok").textContent=nv(0);$("fn-mu").textContent=nv(1);$("fn-dis").textContent=nv(3);$("fn-one").textContent=nv(2);
   const men=[...new Set(D.tenures.slice(1).map(t=>t.name))];$("twelve").textContent=men.slice(0,-1).join(", ")+" and "+men[men.length-1];
   ["t-spent","t-rec","t-net","t-in","t-out","t-loan"].forEach(id=>$(id).dataset.v=0);
-  if(S.vs!=="year")S.vs="total";buildManagers();buildVersus();buildSky();update();renderVersus();
+  if(S.vs!=="year")S.vs="total";buildManagers();buildVersus();buildCabinet();buildSky();update();renderVersus();
   let rt,lastW=sky.clientWidth;new ResizeObserver(()=>{if(Math.abs(sky.clientWidth-lastW)<2)return;lastW=sky.clientWidth;clearTimeout(rt);rt=setTimeout(()=>{sky.classList.add("ready");buildSky()},120)}).observe(sky)}
 const hotApi=window.claude&&window.claude.hot;
 if(hotApi&&hotApi.ready)hotApi.ready(start);else start(hotApi&&hotApi.data||{});

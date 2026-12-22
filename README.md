@@ -26,7 +26,7 @@ Then open <http://localhost:8000>. The page is static, so any web host will serv
 ## Update the data
 
 1. Add or correct rows in `data/transfers.csv`.
-2. If the manager changed or a trophy was won, edit `data/managers.json`.
+2. If the manager changed or a trophy was won, edit `data/managers.json`. For a trophy, raise `trophies`, add it to `trophyList` and raise the matching count under `honours`; the three must agree.
 3. Rebuild and check the summary it prints:
 
    ```sh

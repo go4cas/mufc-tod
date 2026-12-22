@@ -1,5 +1,5 @@
 {
- "note": "Managers in order. A spell groups the tenures shown as one row on the page. 'from' is the first day a deal counts for that tenure; 'to' is null for the current manager. Trophies count every competitive honour, Community Shields included.",
+ "note": "Managers in order. A spell groups the tenures shown as one row on the page. 'from' is the first day a deal counts for that tenure; 'to' is null for the current manager. Trophies count every competitive honour, Community Shields included. 'honours' splits each spell's trophies by competition and must add up to 'trophies'; otherEuropeanAndWorld covers the Cup Winners' Cup, UEFA Super Cup, Intercontinental Cup and Club World Cup.",
  "tenures": [
   {
    "name": "Sir Alex Ferguson",
@@ -107,7 +107,16 @@
    ],
    "note": "",
    "trophies": 38,
-   "trophyList": "13 league titles, 5 FA Cups, 4 League Cups, 2 Champions Leagues and 14 others, 10 of them Community Shields"
+   "trophyList": "13 league titles, 5 FA Cups, 4 League Cups, 2 Champions Leagues and 14 others, 10 of them Community Shields",
+   "honours": {
+    "league": 13,
+    "faCup": 5,
+    "leagueCup": 4,
+    "championsLeague": 2,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 4,
+    "communityShield": 10
+   }
   },
   {
    "name": "David Moyes",
@@ -117,7 +126,16 @@
    ],
    "note": "",
    "trophies": 1,
-   "trophyList": "Community Shield 2013"
+   "trophyList": "Community Shield 2013",
+   "honours": {
+    "league": 0,
+    "faCup": 0,
+    "leagueCup": 0,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 1
+   }
   },
   {
    "name": "Ryan Giggs",
@@ -127,7 +145,16 @@
    ],
    "note": "",
    "trophies": 0,
-   "trophyList": ""
+   "trophyList": "",
+   "honours": {
+    "league": 0,
+    "faCup": 0,
+    "leagueCup": 0,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 0
+   }
   },
   {
    "name": "Louis van Gaal",
@@ -137,7 +164,16 @@
    ],
    "note": "",
    "trophies": 1,
-   "trophyList": "FA Cup 2016"
+   "trophyList": "FA Cup 2016",
+   "honours": {
+    "league": 0,
+    "faCup": 1,
+    "leagueCup": 0,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 0
+   }
   },
   {
    "name": "José Mourinho",
@@ -147,7 +183,16 @@
    ],
    "note": "",
    "trophies": 3,
-   "trophyList": "Community Shield 2016, League Cup 2017 and Europa League 2017"
+   "trophyList": "Community Shield 2016, League Cup 2017 and Europa League 2017",
+   "honours": {
+    "league": 0,
+    "faCup": 0,
+    "leagueCup": 1,
+    "championsLeague": 0,
+    "europaLeague": 1,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 1
+   }
   },
   {
    "name": "Ole Gunnar Solskjær",
@@ -158,7 +203,16 @@
    ],
    "note": "Caretaker until March 2019",
    "trophies": 0,
-   "trophyList": ""
+   "trophyList": "",
+   "honours": {
+    "league": 0,
+    "faCup": 0,
+    "leagueCup": 0,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 0
+   }
   },
   {
    "name": "Michael Carrick",
@@ -168,7 +222,16 @@
    ],
    "note": "",
    "trophies": 0,
-   "trophyList": ""
+   "trophyList": "",
+   "honours": {
+    "league": 0,
+    "faCup": 0,
+    "leagueCup": 0,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 0
+   }
   },
   {
    "name": "Ralf Rangnick",
@@ -178,7 +241,16 @@
    ],
    "note": "Interim",
    "trophies": 0,
-   "trophyList": ""
+   "trophyList": "",
+   "honours": {
+    "league": 0,
+    "faCup": 0,
+    "leagueCup": 0,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 0
+   }
   },
   {
    "name": "Erik ten Hag",
@@ -188,7 +260,16 @@
    ],
    "note": "",
    "trophies": 2,
-   "trophyList": "League Cup 2023 and FA Cup 2024"
+   "trophyList": "League Cup 2023 and FA Cup 2024",
+   "honours": {
+    "league": 0,
+    "faCup": 1,
+    "leagueCup": 1,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 0
+   }
   },
   {
    "name": "Ruud van Nistelrooy",
@@ -198,7 +279,16 @@
    ],
    "note": "",
    "trophies": 0,
-   "trophyList": ""
+   "trophyList": "",
+   "honours": {
+    "league": 0,
+    "faCup": 0,
+    "leagueCup": 0,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 0
+   }
   },
   {
    "name": "Ruben Amorim",
@@ -208,7 +298,16 @@
    ],
    "note": "",
    "trophies": 0,
-   "trophyList": ""
+   "trophyList": "",
+   "honours": {
+    "league": 0,
+    "faCup": 0,
+    "leagueCup": 0,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 0
+   }
   },
   {
    "name": "Darren Fletcher",
@@ -218,7 +317,16 @@
    ],
    "note": "",
    "trophies": 0,
-   "trophyList": ""
+   "trophyList": "",
+   "honours": {
+    "league": 0,
+    "faCup": 0,
+    "leagueCup": 0,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 0
+   }
   },
   {
    "name": "Michael Carrick",
@@ -229,7 +337,16 @@
    ],
    "note": "Interim until May 2026",
    "trophies": 0,
-   "trophyList": ""
+   "trophyList": "",
+   "honours": {
+    "league": 0,
+    "faCup": 0,
+    "leagueCup": 0,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 0
+   }
   },
   {
    "name": "Mauricio Pochettino",
@@ -239,7 +356,16 @@
    ],
    "note": "No transfer window yet",
    "trophies": 0,
-   "trophyList": ""
+   "trophyList": "",
+   "honours": {
+    "league": 0,
+    "faCup": 0,
+    "leagueCup": 0,
+    "championsLeague": 0,
+    "europaLeague": 0,
+    "otherEuropeanAndWorld": 0,
+    "communityShield": 0
+   }
   }
  ]
 }
