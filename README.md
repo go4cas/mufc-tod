@@ -11,6 +11,7 @@ This is an independent fan project. It is not affiliated with, endorsed by or co
 | `index.html` | The whole page: markup, styles and script. No framework, no build step. |
 | `data.js` | The dataset the page reads. Generated; do not edit by hand. |
 | `header.jpg` | The header image, drawn for this project. |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The browser tab and home-screen icons: the ticket mark, cut down for small sizes. |
 | `data/transfers.csv` | The source of truth: one first-team move per row. |
 | `data/managers.json` | Managers, their dates, how they group into rows, and trophies. |
 | `tools/build_data.py` | Checks the two data files and writes `data.js`. Python 3, standard library only. |
@@ -68,7 +69,7 @@ Then open <http://localhost:8000>. The page is static, so any web host will serv
 The live site is <https://theatreofdeals.com>, a Cloudflare Worker (`theatreofdeals`) that serves the files in this repository as static assets. There is no Worker script and no build step.
 
 - **Deploys:** Workers Builds watches `main`. Every push to `main` goes live in about a minute. Pushes to other branches build a preview version at `<branch>-theatreofdeals.go4cas.workers.dev`, which doesn't touch the live site. The production `workers.dev` address is off, so the custom domain is the only way in.
-- **What is served:** `index.html`, `data.js` and `header.jpg`. `.assetsignore` keeps the rest (`data/`, `tools/`, this README, the config) off the site, so a new file meant for the page has to stay out of that list.
+- **What is served:** `index.html`, `data.js`, `header.jpg` and the three icon files. `.assetsignore` keeps the rest (`data/`, `tools/`, this README, the config) off the site, so a new file meant for the page has to stay out of that list.
 - **Caching:** Cloudflare sends every file with an ETag and `max-age=0, must-revalidate`, so a rebuilt `data.js` shows up on the next visit.
 - **Domain:** `theatreofdeals.com`, registered with Cloudflare Registrar and in the same Cloudflare account. The apex is attached by `routes` in `wrangler.jsonc`; `www.theatreofdeals.com` redirects to it with a redirect rule in that zone, not in this repo.
 
