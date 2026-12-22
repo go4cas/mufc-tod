@@ -67,7 +67,7 @@ Then open <http://localhost:8000>. The page is static, so any web host will serv
 
 The live site is <https://tod.go4cas.com>, a Cloudflare Worker (`mufc-tod`) that serves the files in this repository as static assets. There is no Worker script and no build step.
 
-- **Deploys:** Workers Builds watches `main`. Every push to `main` goes live in about a minute; pushes to other branches get a preview URL.
+- **Deploys:** Workers Builds watches `main`. Every push to `main` goes live in about a minute. Pushes to other branches build a preview version at `<branch>-mufc-tod.go4cas.workers.dev`, which doesn't touch the live site. The production `workers.dev` address is off, so the custom domain is the only way in.
 - **What is served:** `index.html`, `data.js` and `header.jpg`. `.assetsignore` keeps the rest (`data/`, `tools/`, this README, the config) off the site, so a new file meant for the page has to stay out of that list.
 - **Caching:** Cloudflare sends every file with an ETag and `max-age=0, must-revalidate`, so a rebuilt `data.js` shows up on the next visit.
 - **Domain:** set by `routes` in `wrangler.jsonc`. To move the site to its own domain, add that zone to the Cloudflare account and change the pattern there.
