@@ -14,6 +14,8 @@ This is an independent fan project. It is not affiliated with, endorsed by or co
 | `data/transfers.csv` | The source of truth: one first-team move per row. |
 | `data/managers.json` | Managers, their dates, how they group into rows, and trophies. |
 | `tools/build_data.py` | Checks the two data files and writes `data.js`. Python 3, standard library only. |
+| `wrangler.jsonc` | Cloudflare Worker config for the live site. |
+| `.assetsignore` | Keeps everything except the page itself off the live site. |
 
 ## Run it locally
 
@@ -60,6 +62,17 @@ Then open <http://localhost:8000>. The page is static, so any web host will serv
 - **Matched, unchecked**: two independent compilations agree, but it has not been checked against a report.
 - **Unconfirmed**: one source only, or a detail that had to be inferred.
 - **Disputed**: sources give different figures or dates. Both go in Amount and the lower fee is counted.
+
+## Hosting
+
+The live site is <https://tod.go4cas.com>, a Cloudflare Worker (`mufc-tod`) that serves the files in this repository as static assets. There is no Worker script and no build step.
+
+- **Deploys:** Workers Builds watches `main`. Every push to `main` goes live in about a minute; pushes to other branches get a preview URL.
+- **What is served:** `index.html`, `data.js` and `header.jpg`. `.assetsignore` keeps the rest (`data/`, `tools/`, this README, the config) off the site, so a new file meant for the page has to stay out of that list.
+- **Caching:** Cloudflare sends every file with an ETag and `max-age=0, must-revalidate`, so a rebuilt `data.js` shows up on the next visit.
+- **Domain:** set by `routes` in `wrangler.jsonc`. To move the site to its own domain, add that zone to the Cloudflare account and change the pattern there.
+
+To try the Worker locally: `npx wrangler dev`, then open <http://localhost:8787>.
 
 ## Rules the data follows
 

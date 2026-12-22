@@ -1,0 +1,12 @@
+# Only the page itself is served: index.html, data.js and header.jpg.
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+data/
+tools/
+node_modules/
+__pycache__/
+.wrangler/
+.DS_Store
